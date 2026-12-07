@@ -66,6 +66,8 @@ export default defineConfig(({mode}) => {
       environment: 'jsdom',
       setupFiles: ['./src/test/setup.ts'],
       restoreMocks: true,
+      // Megabytes through WebCrypto and ZIP take long on a slow machine.
+      testTimeout: 30_000,
       include: ['src/**/*.test.{ts,tsx}'],
     },
   }
